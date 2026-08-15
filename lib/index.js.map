@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/index.ts"],
+  "sourcesContent": ["/**\n * Host entry for the message-jump rail. The contribution is browser-only; this\n * no-op entry lets the profile install one named bundle for both planes.\n */\nimport type { Context } from '@deepseek-ai/cordis'\n\n/** Cordis function-plugin name. */\nexport const name = 'dsh-prompt-rail'\n/** The Host entry has no service dependencies. */\nexport const inject: readonly [] = []\n\n/**\n * Register the Host half. Browser client discovery is owned by the plugin\n * manifest, so there is no Host registration to keep alive.\n * @param _ctx - Host context for the installed plugin.\n */\nexport function apply(_ctx: Context): void {}\n"],
+  "mappings": ";AAOO,IAAM,OAAO;AAEb,IAAM,SAAsB,CAAC;AAO7B,SAAS,MAAM,MAAqB;AAAC;",
+  "names": []
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/invariant.ts"],
+  "sourcesContent": ["/** Invariant companion for the browser-only message-jump rail package. */\nimport type { Context } from '@deepseek-ai/cordis'\nimport type { InvariantInstaller } from '@deepseek-ai/dsh-invariants'\n\nconst PACKAGE_NAME = 'dsh-prompt-rail'\n\n/** Cordis companion-plugin name. */\nexport const name = 'dsh-prompt-rail-invariant'\n/** The invariant registry owns package registration. */\nexport const inject = ['invariants']\n\n/**\n * No runtime invariant: the plugin owns only local browser presentation state.\n * The conversation view owns the loaded-row relation and scroll operation that\n * it publishes through its navigator slot.\n */\nconst install: InvariantInstaller = () => {}\n\n/**\n * Register the package's invariant companion.\n * @param ctx - Context carrying the invariant registry.\n * @returns the registration disposer.\n */\nexport const apply = (ctx: Context): Promise<() => void> =>\n  Promise.resolve(ctx.invariants.register(PACKAGE_NAME, install))\n"],
+  "mappings": ";AAIA,IAAM,eAAe;AAGd,IAAM,OAAO;AAEb,IAAM,SAAS,CAAC,YAAY;AAOnC,IAAM,UAA8B,MAAM;AAAC;AAOpC,IAAM,QAAQ,CAAC,QACpB,QAAQ,QAAQ,IAAI,WAAW,SAAS,cAAc,OAAO,CAAC;",
+  "names": []
+}

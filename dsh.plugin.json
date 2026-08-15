@@ -1,0 +1,12 @@
+{
+  "name": "dsh-prompt-rail",
+  "description": "Vertical prompt quick-jump rail for the DeepSeek Harness web conversation view",
+  "version": "0.1.0",
+  "entry": {
+    "name": "dsh-prompt-rail",
+    "inject": []
+  },
+  "client": {
+    "platform": "web"
+  }
+}

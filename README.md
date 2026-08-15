@@ -14,55 +14,32 @@ English | [中文](README.zh.md)
 - Clicking records the selected prompt. When the pointer leaves, all marks return to their default length while the selected mark stays dark.
 - Assistant, tool, command, steering, and injected-context rows are excluded. A one-prompt conversation still renders one mark.
 
-## One-command installer for source checkouts
+## Install
 
-The Web view needs the `conversation.chat.navigator` slot. The installer supports both cases:
+Place this repository beside your DeepSeek Harness checkout:
 
-- a Harness checkout that already declares the slot: builds Harness and installs Prompt Rail;
-- a known earlier Harness revision: applies the matching small compatibility patch, then builds and installs Prompt Rail.
+```text
+workspace/
+├─ deepseek-harness/
+└─ dsh-prompt-rail/
+```
 
-The current release supports the pre-slot revision `fe2dc3101960bcb17ce4c6f7204b68a70200ed3d`. It refuses an unknown or dirty checkout before changing source files.
+Then open a terminal in `deepseek-harness` and run:
 
-Keep the Prompt Rail checkout beside the official Harness checkout, then run this single installer command from the Harness root:
+**Windows**
+
+```bat
+..\dsh-prompt-rail\install-and-restart.bat
+```
+
+**macOS / Linux**
 
 ```sh
 node ../dsh-prompt-rail/compat/install.mjs
-```
-
-A different source location or profile is explicit:
-
-```sh
-node /path/to/dsh-prompt-rail/compat/install.mjs --harness-root /path/to/deepseek-harness --profile web
-```
-
-The installer runs `pnpm install`, regenerates the public client-slot catalog, builds Harness, and adds this plugin to the selected profile as a local `link:` dependency. Keep the Prompt Rail checkout at that path. It does not start a long-running server; start Web afterwards:
-
-```sh
 pnpm dsh web
 ```
 
-### Windows install and restart
-
-For a Windows source checkout, run the batch file from the Harness root:
-
-```bat
-.\plugins\dsh-prompt-rail\install-and-restart.bat
-```
-
-It safely stops only a Node process identified as `dsh web` on port 3080, runs the installer, starts a fresh Web server, waits for the port, and opens the page. If another application owns port 3080, it stops instead of terminating that application. An independently cloned plugin works the same way: from the Harness root, run `..\dsh-prompt-rail\install-and-restart.bat`.
-
-When a newer official Harness revision has not yet merged the slot, update Prompt Rail first. Its installer must contain an exact compatibility patch for that revision.
-
-## Install or update on compatible Harness
-
-After publishing a tagged GitHub release, a Harness build that already declares the slot can install the immutable release archive directly:
-
-```sh
-dsh plugin --profile web add https://github.com/Zzzzkd/dsh-prompt-rail/archive/refs/tags/v0.1.0.tar.gz
-```
-
-Restart `dsh web` after installation. Run the same command with a newer tag to update.
-
+Keep the `dsh-prompt-rail` directory in that location after installation.
 ## Development
 
 The development layout expects sibling checkouts:

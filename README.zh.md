@@ -4,7 +4,10 @@
 
 **Prompt Rail** 是 DeepSeek Harness Web 会话页的紧凑纵向提示词快速跳转条。每一条横杠对应一条**当前已加载的普通用户提示词**。悬停或键盘聚焦会展示预览；点击会滚动跳转到对应提示词。
 
+<img width="259" height="267" alt="image" src="https://github.com/user-attachments/assets/4052b9da-5e8d-4cf7-9269-793d225d46f0" />
 ![Prompt Rail](assets/screenshots/message-jump-rail.png)
+<img width="656" height="284" alt="image" src="https://github.com/user-attachments/assets/cd045c3c-b80f-4541-85b1-a905ff4f3958" />
+
 
 ## 效果
 

@@ -16,30 +16,30 @@ English | [中文](README.zh.md)
 
 ## Install
 
-Place this repository beside your DeepSeek Harness checkout:
+Clone or copy this repository into the Harness root `plugins` directory:
 
 ```text
-workspace/
-├─ deepseek-harness/
-└─ dsh-prompt-rail/
+deepseek-harness/
+└─ plugins/
+   └─ dsh-prompt-rail/
 ```
 
-Then open a terminal in `deepseek-harness` and run:
+Then open a terminal in the `deepseek-harness` root and run:
 
 **Windows**
 
 ```bat
-..\dsh-prompt-rail\install-and-restart.bat
+.\plugins\dsh-prompt-rail\install-and-restart.bat
 ```
 
 **macOS / Linux**
 
 ```sh
-node ../dsh-prompt-rail/compat/install.mjs
+node ./plugins/dsh-prompt-rail/compat/install.mjs
 pnpm dsh web
 ```
 
-Keep the `dsh-prompt-rail` directory in that location after installation.
+Keep the `plugins/dsh-prompt-rail` directory after installation.
 ## Development
 
 The development layout expects sibling checkouts:

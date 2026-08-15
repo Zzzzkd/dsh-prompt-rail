@@ -16,12 +16,12 @@
 
 ## 安装
 
-将本仓库放在 DeepSeek Harness 仓库的同级目录：
+将本仓库 clone 或复制到 Harness 根目录的 `plugins` 目录：
 
 ```text
-workspace/
-├─ deepseek-harness/
-└─ dsh-prompt-rail/
+deepseek-harness/
+└─ plugins/
+   └─ dsh-prompt-rail/
 ```
 
 然后在 `deepseek-harness` 根目录打开终端并执行：
@@ -29,17 +29,17 @@ workspace/
 **Windows**
 
 ```bat
-..\dsh-prompt-rail\install-and-restart.bat
+.\plugins\dsh-prompt-rail\install-and-restart.bat
 ```
 
 **macOS / Linux**
 
 ```sh
-node ../dsh-prompt-rail/compat/install.mjs
+node ./plugins/dsh-prompt-rail/compat/install.mjs
 pnpm dsh web
 ```
 
-安装后请保留该位置的 `dsh-prompt-rail` 目录。
+安装后请保留 `plugins/dsh-prompt-rail` 目录。
 ## 开发
 
 开发时目录应为同级 checkout：
